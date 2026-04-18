@@ -1,6 +1,47 @@
-[gd_scene load_steps=2 format=3 uid="uid://n417ulkok0xv"]
+[gd_scene load_steps=7 format=3 uid="uid://n417ulkok0xv"]
 
 [ext_resource type="Script" uid="uid://bq6p8atu7x0hc" path="res://scripts/other/level.gd" id="1_w8frs"]
+[ext_resource type="Script" uid="uid://cbq840ul7wek7" path="res://scripts/other/birdhouse_grid.gd" id="2_w7c3h"]
+[ext_resource type="PackedScene" uid="uid://vawh63oresbr" path="res://scenes/resource_slot.tscn" id="3_w8frs"]
+[ext_resource type="Texture2D" uid="uid://djy88x27np0qp" path="res://assets/ui/resources/grain.png" id="4_2r41h"]
+[ext_resource type="Texture2D" uid="uid://b1aybl8ew10ks" path="res://assets/ui/resources/meat.png" id="5_klq6b"]
+[ext_resource type="Texture2D" uid="uid://crgloera3fh8b" path="res://assets/ui/resources/potion.png" id="6_b121j"]
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1_w8frs")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="BirdhouseWrapper" type="MarginContainer" parent="UI"]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+
+[node name="BirdhouseGrid" type="GridContainer" parent="UI/BirdhouseWrapper"]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+columns = 5
+script = ExtResource("2_w7c3h")
+
+[node name="Resources" type="HBoxContainer" parent="."]
+offset_left = 55.0
+offset_top = 443.0
+offset_right = 95.0
+offset_bottom = 483.0
+theme_override_constants/separation = 30
+
+[node name="ResourceSlot" parent="Resources" instance=ExtResource("3_w8frs")]
+layout_mode = 2
+texture = ExtResource("4_2r41h")
+
+[node name="ResourceSlot2" parent="Resources" instance=ExtResource("3_w8frs")]
+layout_mode = 2
+texture = ExtResource("5_klq6b")
+resource_type = 1
+
+[node name="ResourceSlot3" parent="Resources" instance=ExtResource("3_w8frs")]
+layout_mode = 2
+texture = ExtResource("6_b121j")
+resource_type = 2

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="monster-lab"
-run/main_scene="uid://dvfumklriwrf3"
+run/main_scene="uid://n417ulkok0xv"
 config/features=PackedStringArray("4.5", "Forward Plus")
 
 [autoload]
@@ -22,12 +22,13 @@ SoundManager="*res://scripts/global/sound_manager.gd"
 PlayerManager="*res://scripts/global/player_manager.gd"
 GameManager="*res://scripts/global/game_manager.gd"
 EntityManager="*res://scripts/global/entity_manager.gd"
+GameState="*res://scripts/global/game_state.gd"
 BirdFactory="*res://scripts/global/bird_factory.gd"
 
 [display]
 
-window/size/viewport_width=1920
-window/size/viewport_height=1080
+window/size/viewport_width=960
+window/size/viewport_height=540
 window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/scale_mode="integer"

@@ -59,17 +59,28 @@ const PERK_DATA = {
 	Perk.SCAVENGER: {"name":"Падальщик", "icon":preload("res://assets/ui/perks/perk_scavenger.png")}
 }
 
-const RESOURCE_ICONS = {
-	"grain": preload("res://assets/ui/resources/grain.png"), # 16x16
-	"meat": preload("res://assets/ui/resources/meat.png"),
-	"potion": preload("res://assets/ui/resources/potion.png")
+
+# Новый енам для ресурсов
+enum ResourceType { GRAIN, MEAT, POTION }
+
+# Обновляем словари, используя енам как ключ
+static var RESOURCE_ICONS = {
+	ResourceType.GRAIN: preload("res://assets/ui/resources/grain.png"),
+	ResourceType.MEAT: preload("res://assets/ui/resources/meat.png"),
+	ResourceType.POTION: preload("res://assets/ui/resources/potion.png")
+}
+
+const REPAIR_VALUES = {
+	ResourceType.GRAIN: 20.0,
+	ResourceType.MEAT: 30.0,
+	ResourceType.POTION: 100.0
 }
 
 const STATUS_ICONS = {
 	"injured": preload("res://assets/ui/icons/status_sick.png") # 12x12
 }
 
-const GRADE_DATA = {
+var GRADE_DATA = {
 	BirdGrade.COMMON: {"color": Color.WHITE},
 	BirdGrade.UNCOMMON: {"color": Color.hex(0x42f54e)},
 	BirdGrade.RARE: {"color": Color.hex(0x4287f5)},
@@ -99,3 +110,17 @@ func get_resource_icon(res_name: String) -> Texture2D:
 	if RESOURCE_ICONS.has(res_name):
 		return RESOURCE_ICONS[res_name]
 	return null
+# --- НАСТРОЙКИ ИНТЕРФЕЙСА (DataManager.gd) ---
+
+const BIRDHOUSE_COLUMNS = 3
+const BIRDHOUSE_ROWS = 4
+const BIRDHOUSE_SLOTS = 12 # Например, 3 этажа по 4 колонки
+## Геттер для получения общего кол-ва слотов
+func get_total_bird_slots() -> int:
+	return BIRDHOUSE_COLUMNS * BIRDHOUSE_ROWS
+
+# В DataManager.gd в раздел КОНСТАНТЫ БАЛАНСА
+
+const STAMINA_REGEN_RATE = 2.0  # Восстановление выносливости в сек
+const HEALTH_DECAY_NORMAL = 0.5 # Обычный голод (урон в сек)
+const HEALTH_DECAY_SICK = 3.0   # Урон от болезни в сек
