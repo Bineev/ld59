@@ -1,0 +1,82 @@
+[gd_scene load_steps=2 format=3 uid="uid://2jdr87eai15u"]
+
+[ext_resource type="Script" uid="uid://d3vum4l11h317" path="res://scripts/other/bird_slot.gd" id="1_dtc6o"]
+
+[node name="BirdSlot" type="PanelContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_dtc6o")
+
+[node name="GradeBackground" type="TextureRect" parent="."]
+layout_mode = 2
+
+[node name="LayoutContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+
+[node name="Content" type="Control" parent="LayoutContainer"]
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="LayoutContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 27.0
+grow_horizontal = 2
+
+[node name="StaminaBar" type="ProgressBar" parent="LayoutContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BirdIcon" type="TextureRect" parent="LayoutContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 5
+
+[node name="TopRightUI" type="HBoxContainer" parent="LayoutContainer/Content"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="ProvinceSeal" type="TextureRect" parent="LayoutContainer/Content/TopRightUI"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BottomRightUI" type="HBoxContainer" parent="LayoutContainer/Content"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="GenderIcon" type="TextureRect" parent="LayoutContainer/Content/BottomRightUI"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PerkContainer" type="HBoxContainer" parent="LayoutContainer/Content"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
